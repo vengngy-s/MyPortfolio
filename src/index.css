@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* Dark mode is controlled by a `dark` class on <html> (see useTheme.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Color tokens -------------------------------------------
+   Change the palette here; every component uses these names.        */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f3f6fa;
+  --ink: #0e1b33;      /* dark navy */
+  --ink-2: #4a5a76;    /* secondary text */
+  --rule: #dce3ed;     /* borders, grid lines */
+  --accent: #2c62d6;   /* blue accent */
+  --accent-soft: #e7eefc;
+  --plot: #0e1b33;     /* hero phase-portrait trails */
+}
+
+.dark {
+  --paper: #0b1628;
+  --paper-2: #10203a;
+  --ink: #edf1f8;
+  --ink-2: #a3b1c8;
+  --rule: #213352;
+  --accent: #82a9ff;
+  --accent-soft: #15284a;
+  --plot: #c9d6ee;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

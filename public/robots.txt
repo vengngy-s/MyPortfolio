@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vengngy-s.github.io/MyPortfolio/sitemap.xml
