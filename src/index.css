@@ -7,24 +7,41 @@
    Change the palette here; every component uses these names.        */
 :root {
   --paper: #ffffff;
-  --paper-2: #f3f6fa;
+  --paper-2: #f4f7fb;
   --ink: #0e1b33;      /* dark navy */
   --ink-2: #4a5a76;    /* secondary text */
-  --rule: #dce3ed;     /* borders, grid lines */
+  --rule: #dde4ee;     /* borders, grid lines */
   --accent: #2c62d6;   /* blue accent */
-  --accent-soft: #e7eefc;
+  --accent-soft: #e8effd;
   --plot: #0e1b33;     /* hero phase-portrait trails */
+
+  /* signature gradient: blue → indigo → cyan */
+  --g1: #2c62d6;
+  --g2: #5b4fe0;
+  --g3: #12a5c4;
+
+  --glass: rgb(255 255 255 / 0.72);
+  --grid: rgb(14 27 51 / 0.045);
+  --shadow: 0 1px 2px rgb(14 27 51 / 0.04), 0 12px 32px -12px rgb(14 27 51 / 0.14);
 }
 
 .dark {
-  --paper: #0b1628;
-  --paper-2: #10203a;
+  --paper: #0a1426;
+  --paper-2: #0f1e37;
   --ink: #edf1f8;
   --ink-2: #a3b1c8;
-  --rule: #213352;
+  --rule: #1f3150;
   --accent: #82a9ff;
-  --accent-soft: #15284a;
+  --accent-soft: #142749;
   --plot: #c9d6ee;
+
+  --g1: #6f9bff;
+  --g2: #9d8cff;
+  --g3: #4fd3ea;
+
+  --glass: rgb(12 24 46 / 0.7);
+  --grid: rgb(201 214 238 / 0.05);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {
@@ -35,12 +52,17 @@
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-g1: var(--g1);
+  --color-g2: var(--g2);
+  --color-g3: var(--g3);
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --shadow-soft: var(--shadow);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -51,7 +73,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -62,17 +84,90 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
+/* ---------- Signature gradient helpers ---------- */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--g1) 0%, var(--g2) 50%, var(--g3) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
+}
+@utility bg-gradient {
+  background: linear-gradient(100deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%);
+}
+
+@keyframes gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* slow drifting glow blobs in the page background */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-5vw, -3vh, 0) scale(0.95); }
+}
+
+/* infinite marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* conic ring around the profile photo */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* cursor-following glow used by .spotlight cards */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, -200%),
+    color-mix(in oklab, var(--g2) 14%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

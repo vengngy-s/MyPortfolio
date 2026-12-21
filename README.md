@@ -42,7 +42,9 @@ All content lives in a few plain files. You never need to edit components to cha
 | About-section timeline                           | `src/data/journey.js`         |
 | Skills                                           | `src/data/skills.js`          |
 | Certificates and achievements                    | `src/data/certificates.js`    |
-| Colors (light and dark)                          | `src/index.css` (top of file) |
+| Typing titles, status line, countries            | `src/config/site.js`          |
+| Case-study pages (problem, approach, outcome)    | `src/data/projects.js`        |
+| Colors and gradient (light and dark)             | `src/index.css` (top of file) |
 | SEO title, description, share image              | `index.html`, `public/og-image.png` |
 
 Every data file starts with a comment that explains each field.
@@ -78,8 +80,16 @@ Open `src/data/projects.js`, copy one project block, paste it where you want it 
   github: 'https://github.com/vengngy-s/churn-prediction', // '' if private
   link: '',                             // live demo or paper, optional
   private: false,                       // true shows "Internal work"
+  featured: false,                      // true adds it to the large "Featured" showcase
+  role: 'Data Scientist',
+  year: '2026',                         // '' to hide
+  problem: 'The question or problem, 1–3 sentences.',
+  approach: ['Step one', 'Step two', 'Step three'],   // numbered on the case-study page
+  outcome: 'What came out of it.',
 },
 ```
+
+Every project automatically gets its own case-study page at `#/projects/<id>`, linked from its card, from the search palette and from the previous/next links on other case studies.
 
 To add a new category (for example "Generative AI"), add it to `CATEGORIES` at the top of the same file.
 
@@ -144,7 +154,7 @@ git push
 ### Why the site works on GitHub Pages
 
 - `vite.config.js` uses `base: './'`, so every asset path is relative. The site works at `/MyPortfolio/` and also on a custom domain without changes.
-- It is a single page with in-page links (`#projects`, `#contact`), so there are no routes that could 404.
+- Pages use hash URLs (`#/projects/fraud-analytics`) through React Router's `HashRouter`, so case-study links work on GitHub Pages without a 404 workaround. Section links are handled in code (`src/lib/navigation.js`), not with `#about`-style anchors.
 - Files in `public/` should be referenced in data files **without** a leading slash (`'cv/my-cv.pdf'`, not `'/cv/my-cv.pdf'`). The helper `src/lib/asset.js` turns them into working URLs.
 
 ### Using a custom domain (optional)
@@ -171,27 +181,35 @@ MyPortfolio/
 ├── src/
 │   ├── config/site.js             # personal info, links, photo, CV, form
 │   ├── data/                      # projects, experience, education, skills, certificates, journey
-│   ├── components/                # one component per section + shared pieces
+│   ├── pages/Home.jsx             # the one-page portfolio (section order)
+│   ├── pages/CaseStudy.jsx        # case-study page for each project
+│   ├── components/                # one component per section + shared pieces (ui.jsx)
 │   ├── hooks/                     # theme toggle, active nav section
-│   ├── lib/asset.js               # builds URLs for files in public/
-│   ├── index.css                  # Tailwind + color tokens (light/dark)
-│   ├── App.jsx                    # page layout (section order)
+│   ├── lib/                       # asset URLs, section navigation
+│   ├── index.css                  # Tailwind + color/gradient tokens (light/dark)
+│   ├── App.jsx                    # navbar, page transitions, routes, search palette
 │   └── main.jsx                   # entry point
 ├── vite.config.js
 └── package.json
 ```
 
-To reorder or remove a whole section, edit the list inside `<main>` in `src/App.jsx` (and the `NAV` list in `src/components/Navbar.jsx`).
+To reorder or remove a whole section, edit `src/pages/Home.jsx` (and the `NAV` list in `src/components/Navbar.jsx`).
 
 ---
 
 ## Features
 
 - Light mode by default, dark mode toggle (remembered per browser)
-- Responsive layout for desktop, tablet and mobile
-- Live hero figure: phase portrait of a damped pendulum with its region of attraction, the benchmark from my Master's thesis (pauses off-screen; static for visitors who prefer reduced motion)
-- Project filter by category, detail panel for each project
-- Sticky navigation with active-section highlight, mobile menu, back-to-top button
+- Live hero figure: phase portrait of a damped pendulum with its region of attraction, the benchmark from my Master's thesis, with a live count of simulated trajectories that come to rest (pauses off-screen; static with reduced motion)
+- Typing effect for professional titles, gradient name, drifting background glows over a faint grid
+- Floating glass navbar with a sliding highlight on the section in view, mobile menu
+- Ctrl/⌘ + K search palette to jump to any section or project, copy the email or switch theme
+- Scrolling technology strip, card-based About with a self-typing Python terminal and count-up numbers
+- Experience timeline whose line fills as you scroll
+- Interactive skills explorer by category
+- Featured work showcase (sticky project details beside large visuals), category filter, tilt-and-glow project cards
+- A case-study page for every project with smooth page transitions and previous/next navigation
+- Contact call-to-action with copy-email button and form (mailto or Formspree)
 - SEO: meta description, Open Graph image, JSON-LD profile data, sitemap, robots.txt
-- Self-hosted font (Schibsted Grotesk), no external requests on load
-- Keyboard accessible with visible focus states
+- Self-hosted fonts (Schibsted Grotesk, JetBrains Mono), no external requests on load
+- Keyboard accessible with visible focus states; animations respect "reduce motion"

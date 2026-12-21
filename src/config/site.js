@@ -17,6 +17,20 @@ const site = {
 
   headline: 'Turning data into insights, building intelligent solutions.',
 
+  // Titles cycled by the typing effect in the hero.
+  typingTitles: [
+    'Data Scientist',
+    'Machine Learning Engineer',
+    'Statistical Modeler',
+    'AI Enthusiast',
+  ],
+
+  // Short status line above your name in the hero.
+  status: 'Data Scientist in banking & finance',
+
+  // Countries where you have studied or worked (used for the count in "About").
+  countries: ['Cambodia', 'Belgium', 'Japan'],
+
   // Short intro shown in the hero (1–2 sentences).
   intro:
     'I build machine learning models that help businesses decide who to reach, when, and with what. ' +

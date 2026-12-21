@@ -16,6 +16,15 @@
  *   github      – optional repository URL. Leave '' for private work.
  *   link        – optional live demo / paper URL
  *   private     – true for work done for an employer (shows "Internal work")
+ *
+ *   Case-study page (opened from "Read case study"):
+ *   featured    – true to show it in the large "Featured work" showcase
+ *   role        – your role, e.g. 'Data Scientist'
+ *   year        – optional, e.g. '2026'. Leave '' to hide.
+ *   problem     – the problem or question, 1–3 sentences
+ *   approach    – numbered steps of what you did
+ *   outcome     – what came out of it, 1–2 sentences
+ *   (summary, details and tech above are also shown on the page)
  */
 
 export const CATEGORIES = ['Machine Learning', 'Analytics', 'Data Engineering', 'Automation', 'Research']
@@ -40,6 +49,19 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: true,
+    role: 'Data Scientist',
+    year: '',
+    problem: 'Marketing campaigns reached many customers who were never likely to respond, which wasted budget and annoyed people. The business needed to know, for each product, which customers were most likely to take it up.',
+    approach: [
+      'Framed each product as a binary target: did the customer adopt it within a set window.',
+      'Built a customer-level feature table from transactions, balances, product holdings and channel usage.',
+      'Selected variables with statistical tests and stability checks so the models stay explainable.',
+      'Trained and compared Logistic Regression, Random Forest, XGBoost and LightGBM with cross-validation.',
+      'Evaluated with AUC, KS, lift by decile and precision–recall, then set score cut-offs with the campaign team.',
+      'Monitored score distributions and performance after launch.',
+    ],
+    outcome: 'Ranked customer lists for e-commerce, international money transfer and loan campaigns, so each campaign could start with the customers most likely to respond.',
   },
   {
     id: 'fraud-analytics',
@@ -58,6 +80,17 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: true,
+    role: 'Data Scientist',
+    year: '',
+    problem: 'Fraudulent activity hides inside a very large volume of normal transactions. Reviewers need a short, well-ranked list of suspicious cases rather than every unusual transaction.',
+    approach: [
+      'Profiled normal behavior per customer and per channel.',
+      'Engineered features on transaction velocity, amounts, counterparties and time of day.',
+      'Combined rule-based checks with statistical outlier scores and machine learning signals.',
+      'Reviewed flagged cases with the business to refine rules and reduce false alarms.',
+    ],
+    outcome: 'Signals and rules that help the team focus review effort on the most suspicious activity.',
   },
   {
     id: 'customer-journey',
@@ -76,6 +109,17 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: false,
+    role: 'Data Analyst / Data Scientist',
+    year: '',
+    problem: 'Many customers sign up but never become active users. Without a clear view of each step, it is hard to tell where people drop off and why.',
+    approach: [
+      'Defined the key lifecycle stages from onboarding to repeat use.',
+      'Built stage-by-stage conversion tables from event and transaction data.',
+      'Compared drop-off across customer groups and channels.',
+      'Presented the friction points to product and marketing teams.',
+    ],
+    outcome: 'A clear map of where customers drop off, used to prioritize product and campaign improvements.',
   },
   {
     id: 'customer-transactions',
@@ -94,6 +138,17 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: true,
+    role: 'Data Scientist',
+    year: '',
+    problem: 'Treating all customers the same hides very different behaviors. The business needed groups it could act on: who to grow, who to keep and who to win back.',
+    approach: [
+      'Aggregated transaction history into recency, frequency and monetary measures per customer.',
+      'Scored and binned RFM values, then explored clustering to refine the groups.',
+      'Profiled each segment by products, channels and demographics.',
+      'Turned each segment into a recommended business action.',
+    ],
+    outcome: 'Customer segments with clear descriptions and suggested actions for marketing and product teams.',
   },
   {
     id: 'digital-ads',
@@ -112,6 +167,16 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: false,
+    role: 'Data Analyst',
+    year: '',
+    problem: 'Click and impression numbers alone do not show whether digital campaigns bring valuable customers.',
+    approach: [
+      'Linked campaign data to downstream sign-ups and customer activity.',
+      'Compared reach, cost and conversion across channels and creatives.',
+      'Built recurring reports for the marketing team.',
+    ],
+    outcome: 'Reporting that lets the marketing team move budget toward campaigns that bring active customers.',
   },
   {
     id: 'payroll-analysis',
@@ -129,6 +194,16 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: false,
+    role: 'Data Analyst',
+    year: '',
+    problem: 'Payroll customers receive regular income through their accounts, but their behavior after payday was not well understood.',
+    approach: [
+      'Identified payroll inflows and their timing.',
+      'Analyzed spending, saving and transfer patterns around payday.',
+      'Profiled payroll customer groups for product and campaign design.',
+    ],
+    outcome: 'A clearer picture of payroll customers that informs products built around salary accounts.',
   },
   {
     id: 'data-engineering',
@@ -147,6 +222,16 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: false,
+    role: 'Data Scientist',
+    year: '',
+    problem: 'Analysts and models were each rebuilding similar data from raw tables, which was slow and led to inconsistent numbers.',
+    approach: [
+      'Wrote SQL and Hive transformations from raw transaction data to clean analytical tables.',
+      'Designed shared customer-level feature tables reused across models and reports.',
+      'Documented tables and added data quality checks.',
+    ],
+    outcome: 'Reusable, documented tables that make new models and reports faster to build and more consistent.',
   },
   {
     id: 'loan-reminder-automation',
@@ -165,6 +250,16 @@ const projects = [
     github: '',
     link: '',
     private: true,
+    featured: false,
+    role: 'Data Scientist',
+    year: '',
+    problem: 'Repayment reminders need accurate, up-to-date amounts for every borrower, and preparing them by hand every day is slow and error-prone.',
+    approach: [
+      'Computed upcoming, outstanding and overdue amounts per borrower.',
+      'Built the customer attributes that reminder messages use.',
+      'Automated the daily job with Python and SQL.',
+    ],
+    outcome: 'A repeatable daily workflow that keeps reminder data accurate without manual preparation.',
   },
   {
     id: 'thesis-roa',
@@ -184,6 +279,18 @@ const projects = [
     github: '',
     link: '',
     private: false,
+    featured: true,
+    role: 'Master’s researcher',
+    year: '2026',
+    problem: 'For a nonlinear system, it is hard to know which starting states will settle back to equilibrium. Classical Lyapunov methods need a hand-crafted function, which is difficult for complex systems.',
+    approach: [
+      'Reproduced a spectral-method pipeline for Koopman-based stability analysis in Python.',
+      'Approximated the Koopman operator with standard EDMD and with Analytic EDMD.',
+      'Constructed Lyapunov functions from the approximated Koopman eigenfunctions.',
+      'Estimated regions of attraction on the competitive Lotka–Volterra system and the damped pendulum.',
+      'Compared how accurately each method recovers eigenvalues and how large a region each certifies.',
+    ],
+    outcome: 'A comparison showing that the two methods differ clearly in spectral accuracy, and that this difference matters most for the non-polynomial pendulum system.',
   },
   {
     id: 'wifi-csi',
@@ -202,6 +309,16 @@ const projects = [
     github: '',
     link: '',
     private: false,
+    featured: false,
+    role: 'Exchange participant',
+    year: '2024',
+    problem: 'Cameras raise privacy concerns. WiFi signals already fill most rooms and change when people move, which could make them a camera-free way to detect people.',
+    approach: [
+      'Collected and explored WiFi Channel State Information (CSI).',
+      'Cleaned and processed the signals.',
+      'Applied machine learning to detect human presence.',
+    ],
+    outcome: 'Hands-on experience with signal data and sensing research during the Sakura Science program in Japan.',
   },
   {
     id: 'air-pollution',
@@ -220,6 +337,16 @@ const projects = [
     github: '',
     link: '',
     private: false,
+    featured: false,
+    role: 'Exchange participant',
+    year: '2024',
+    problem: 'Air quality changes over time and between places. Understanding these patterns is a first step toward better monitoring.',
+    approach: [
+      'Cleaned air quality measurements.',
+      'Explored trends and patterns in pollutant levels.',
+      'Visualized the results.',
+    ],
+    outcome: 'An exploratory analysis of air pollution patterns, carried out during the Sakura Science program in Japan.',
   },
 ]
 

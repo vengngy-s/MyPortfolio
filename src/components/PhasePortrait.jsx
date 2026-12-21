@@ -32,7 +32,7 @@ function readColors() {
   }
 }
 
-export default function PhasePortrait({ className = 'relative' }) {
+export default function PhasePortrait({ className = 'relative', statsRef }) {
   const trailsRef = useRef(null)
   const overlayRef = useRef(null)
 
@@ -57,8 +57,14 @@ export default function PhasePortrait({ className = 'relative' }) {
     const spawn = () => ({
       x: (Math.random() * 2 - 1) * xRange,
       y: (Math.random() * 2 - 1) * Y_RANGE,
-      life: 140 + Math.random() * 260,
+      life: 600 + Math.random() * 700,
     })
+
+    // a trajectory "comes to rest" when it reaches a stable equilibrium θ = 2kπ, ω = 0
+    function atRest(p) {
+      const k = Math.round(p.x / (2 * Math.PI))
+      return Math.abs(p.x - 2 * Math.PI * k) < 0.15 && Math.abs(p.y) < 0.15
+    }
 
     function step(p, dt) {
       const [k1x, k1y] = field(p.x, p.y)
@@ -184,7 +190,10 @@ export default function PhasePortrait({ className = 'relative' }) {
         tctx.moveTo(x0, y0)
         tctx.lineTo(x1, y1)
         p.life -= 1
-        if (p.life <= 0 || Math.abs(p.y) > Y_RANGE * 1.3) Object.assign(p, spawn())
+        if (atRest(p)) {
+          if (statsRef) statsRef.current.settled += 1
+          Object.assign(p, spawn())
+        } else if (p.life <= 0 || Math.abs(p.y) > Y_RANGE * 1.3) Object.assign(p, spawn())
       }
       tctx.stroke()
       tctx.globalAlpha = 1
@@ -246,7 +255,7 @@ export default function PhasePortrait({ className = 'relative' }) {
       mo.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [statsRef])
 
   return (
     <div className={className} aria-hidden="true">
