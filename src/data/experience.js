@@ -13,7 +13,7 @@
 const experience = [
   {
     role: 'Data Scientist',
-    organization: 'Banking and financial services',
+    organization: 'Banking Sector',
     period: '',
     location: 'Phnom Penh, Cambodia',
     summary:
@@ -24,7 +24,7 @@ const experience = [
       'Conduct exploratory data analysis and statistical analysis.',
       'Perform data preprocessing, feature engineering and variable selection.',
       'Build, evaluate and optimize machine learning models.',
-      'Monitor model performance using statistical metrics.',
+      'Fraud analytics.',
       'Support business teams with data-driven insights.',
       'Automate analytical workflows using Python and SQL.',
     ],

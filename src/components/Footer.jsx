@@ -11,8 +11,8 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
         <div>
           <p className="flex items-center gap-2.5 font-semibold">
-            <span className="grid size-9 place-items-center rounded-full bg-gradient text-[0.8rem] font-bold text-white">{site.initials}</span>
-            {site.firstName} {site.lastName}
+            <span className="grid size-9 place-items-center rounded-full bg-brand text-[0.8rem] font-bold text-white">{site.initials}</span>
+            {site.fullName}
           </p>
           <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-ink-2">{site.headline}</p>
         </div>
@@ -51,11 +51,9 @@ export default function Footer() {
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-rule px-5 py-6 text-[0.85rem] text-ink-2 md:px-8">
         <p>
-          © {new Date().getFullYear()} {site.firstName} {site.lastName}
+          © {new Date().getFullYear()} {site.fullName}
         </p>
-        <p>
-          Press <kbd className="rounded border border-rule px-1 font-mono text-[0.75rem]">Ctrl K</kbd> to search
-        </p>
+        <p>Built with React, Vite and Tailwind CSS</p>
       </div>
     </footer>
   )

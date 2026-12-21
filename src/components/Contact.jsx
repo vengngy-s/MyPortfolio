@@ -71,7 +71,7 @@ export default function Contact() {
 
             <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
               <div>
-                <p className="font-mono text-[1rem] font-medium tracking-tight text-white/80 md:text-[1.1rem]">{'// 07 — contact'}</p>
+                <p className="font-mono text-[1.2rem] font-semibold tracking-tight text-white/85 md:text-[1.45rem]">{'// 07 — contact'}</p>
                 <h2 className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.035em]">
                   Let’s turn your data into decisions.
                 </h2>

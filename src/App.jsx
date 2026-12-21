@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
 import Background from './components/Background'
 import Loader from './components/Loader'
 import Navbar from './components/Navbar'
-import CommandPalette from './components/CommandPalette'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import Home from './pages/Home'
@@ -14,21 +12,6 @@ import CaseStudy from './pages/CaseStudy'
 export default function App() {
   const { theme, toggle } = useTheme()
   const location = useLocation()
-  const [paletteOpen, setPaletteOpen] = useState(false)
-  const closePalette = useCallback(() => setPaletteOpen(false), [])
-  const openPalette = useCallback(() => setPaletteOpen(true), [])
-
-  // Ctrl/⌘ + K opens the search palette
-  useEffect(() => {
-    const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        setPaletteOpen((o) => !o)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -44,8 +27,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Navbar theme={theme} onToggleTheme={toggle} onOpenPalette={openPalette} />
-      <CommandPalette open={paletteOpen} onClose={closePalette} onToggleTheme={toggle} />
+      <Navbar theme={theme} onToggleTheme={toggle} />
 
       <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
         <motion.main

@@ -23,6 +23,9 @@
   --glass: rgb(255 255 255 / 0.72);
   --grid: rgb(14 27 51 / 0.045);
   --shadow: 0 1px 2px rgb(14 27 51 / 0.04), 0 12px 32px -12px rgb(14 27 51 / 0.14);
+
+  /* logo badge and favicon color */
+  --brand: #92d050;
 }
 
 .dark {
@@ -55,6 +58,7 @@
   --color-g1: var(--g1);
   --color-g2: var(--g2);
   --color-g3: var(--g3);
+  --color-brand: var(--brand);
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
   --shadow-soft: var(--shadow);

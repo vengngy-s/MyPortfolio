@@ -7,7 +7,7 @@ const journey = [
   { year: '2024', text: 'Sakura Science Exchange Program, Osaka Metropolitan University, Japan' },
   { year: '2025', text: 'Engineering Degree in Data Science Engineering, ITC' },
   { year: '2026', text: 'Research exchange in Applied Mathematics, University of Namur, Belgium' },
-  { year: 'Now', text: 'Data Scientist in banking and financial services, Phnom Penh' },
+  { year: 'Now', text: 'Data Scientist in the banking sector, Phnom Penh' },
   { year: '2027', text: 'Master’s Degree in Data Science, ITC – UNamur (expected)' },
 ]
 

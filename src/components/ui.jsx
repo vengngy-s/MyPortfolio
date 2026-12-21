@@ -29,7 +29,7 @@ export function Section({ id, index, title, lede, action, children, className = 
         <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
           <div className="max-w-2xl">
             {index && (
-              <p className="font-mono text-[1rem] font-medium tracking-tight text-accent md:text-[1.1rem]">
+              <p className="font-mono text-[1.2rem] font-semibold tracking-tight text-accent md:text-[1.45rem]">
                 <span className="text-ink-2">{'// '}</span>
                 {index}
               </p>

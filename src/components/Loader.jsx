@@ -23,7 +23,7 @@ export default function Loader() {
         >
           <div className="flex flex-col items-center gap-5">
             <motion.span
-              className="grid size-16 place-items-center rounded-2xl bg-gradient text-xl font-bold text-white shadow-[0_12px_40px_-10px_var(--g2)]"
+              className="grid size-16 place-items-center rounded-2xl bg-brand text-xl font-bold text-white shadow-[0_12px_40px_-10px_var(--brand)]"
               initial={{ scale: 0.8, opacity: 0, rotate: -8 }}
               animate={{ scale: 1, opacity: 1, rotate: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

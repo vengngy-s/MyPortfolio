@@ -17,9 +17,9 @@ export default function CaseStudy() {
   const project = projects[index]
 
   useEffect(() => {
-    document.title = project ? `${project.title} — Vengngy SEAN` : 'Project not found — Vengngy SEAN'
+    document.title = project ? `${project.title} — SEAN Vengngy` : 'Project not found — SEAN Vengngy'
     return () => {
-      document.title = 'Vengngy SEAN — Data Scientist'
+      document.title = 'SEAN Vengngy — Data Scientist'
     }
   }, [project])
 

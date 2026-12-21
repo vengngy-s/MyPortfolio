@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import site from '../config/site'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -14,9 +14,10 @@ export const NAV = [
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
-const IDS = [...NAV.map((n) => n.id), 'achievements']
+// in page order (achievements sits between education and contact)
+const IDS = ['about', 'experience', 'skills', 'projects', 'education', 'achievements', 'contact']
 
-export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
+export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
@@ -51,11 +52,11 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
         }`}
       >
         <button type="button" onClick={() => go('top')} className="flex items-center gap-2.5 rounded-full font-semibold tracking-tight">
-          <span className="grid size-9 place-items-center rounded-full bg-gradient text-[0.8rem] font-bold text-white">
+          <span className="grid size-9 place-items-center rounded-full bg-brand text-[0.8rem] font-bold text-white">
             {site.initials}
           </span>
           <span className="hidden sm:inline">
-            {site.firstName} {site.lastName}
+            {site.fullName}
           </span>
         </button>
 
@@ -84,24 +85,6 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
         </ul>
 
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={onOpenPalette}
-            className="hidden items-center gap-2 rounded-full border border-rule px-3 py-1.5 text-[0.85rem] text-ink-2 transition-colors hover:border-accent/50 hover:text-ink md:inline-flex"
-            aria-label="Search the site"
-          >
-            <Search className="size-4" aria-hidden="true" />
-            Search
-            <kbd className="rounded-md border border-rule px-1.5 font-mono text-[0.7rem]">Ctrl K</kbd>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenPalette}
-            className="inline-flex size-10 items-center justify-center rounded-full text-ink-2 hover:bg-paper-2 hover:text-ink md:hidden"
-            aria-label="Search the site"
-          >
-            <Search className="size-[1.1rem]" />
-          </button>
           <button
             type="button"
             onClick={onToggleTheme}

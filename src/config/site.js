@@ -8,8 +8,9 @@
 
 const site = {
   // ---- Identity -------------------------------------------------
-  firstName: 'Vengngy',
-  lastName: 'SEAN',
+  // Shown exactly in this order everywhere. In the hero, the first word is on
+  // line one and the rest is on line two (in the gradient).
+  fullName: 'SEAN Vengngy',
   initials: 'VS',
   title: 'Data Scientist | Machine Learning Engineer | AI Enthusiast',
   currentRole: 'Data Scientist',
@@ -26,7 +27,7 @@ const site = {
   ],
 
   // Short status line above your name in the hero.
-  status: 'Data Scientist in banking & finance',
+  status: 'Data Scientist in banking sector',
 
   // Countries where you have studied or worked (used for the count in "About").
   countries: ['Cambodia', 'Belgium', 'Japan'],
@@ -38,7 +39,7 @@ const site = {
 
   // Longer summary shown in "About".
   about: [
-    'I am a Data Scientist in Phnom Penh, working in banking and financial services. Most of my day goes into propensity models, customer segmentation and the data pipelines that feed them — cleaning and joining large transaction tables, engineering features, selecting variables and checking that a model still holds up months after launch.',
+    'I am a Data Scientist in Phnom Penh, working in the banking sector. Most of my day goes into propensity models, customer segmentation and the data pipelines that feed them — cleaning and joining large transaction tables, engineering features, selecting variables and checking that a model still holds up months after launch.',
     'Alongside work, I am completing a Master’s in Data Science in the joint program between the Institute of Technology of Cambodia and the University of Namur, Belgium. My thesis applies Koopman operator theory and spectral methods to estimate how far a nonlinear system can be pushed before it stops returning to rest.',
     'I like problems where statistics, code and the business question meet, and I am increasingly building automation and AI-assisted tools that remove repetitive analytical work.',
   ],
@@ -54,8 +55,8 @@ const site = {
   ],
 
   // ---- Files ----------------------------------------------------
-  // Put your photo in  public/images/profile/  and write its file name here,
-  // e.g. 'images/profile/sean.jpg'. Leave empty to show your initials instead.
+  // Your photo (public/images/profile/). Not shown on the page at the moment;
+  // kept here so it is easy to use again later.
   photo: 'images/profile/sean.jpg',
 
   // Put your CV in  public/cv/  and write its file name here,

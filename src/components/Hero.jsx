@@ -5,7 +5,6 @@ import site from '../config/site'
 import { asset } from '../lib/asset'
 import { useGoToSection } from '../lib/navigation'
 import PhasePortrait from './PhasePortrait'
-import Avatar from './Avatar'
 import TypeWriter from './TypeWriter'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 import { btn } from './ui'
@@ -60,8 +59,8 @@ export default function Hero() {
             {...item(1)}
             className="mt-6 text-[clamp(3.25rem,9vw,6.25rem)] leading-[0.92] font-bold tracking-[-0.045em]"
           >
-            <span className="block">{site.firstName}</span>
-            <span className="text-gradient block pb-2">{site.lastName}</span>
+            <span className="block">{site.fullName.split(' ')[0]}</span>
+            <span className="text-gradient block pb-2">{site.fullName.split(' ').slice(1).join(' ')}</span>
           </motion.h1>
 
           <motion.p {...item(2)} className="mt-5 min-h-[1.6em] font-mono text-[clamp(1rem,2vw,1.2rem)] text-ink-2">
@@ -123,18 +122,13 @@ export default function Hero() {
         >
           <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-rule bg-paper/60 shadow-soft backdrop-blur-sm sm:aspect-[10/9]">
             <PhasePortrait className="absolute inset-0" statsRef={statsRef} />
-            <div className="pointer-events-none absolute inset-0 grid place-items-center">
-              <div className="relative w-[36%] min-w-28">
-                <div className="absolute -inset-8 rounded-full bg-g2/20 blur-2xl" />
-                <div
-                  className="absolute -inset-[5px] rounded-full"
-                  style={{
-                    background: 'conic-gradient(from 0deg, var(--g1), var(--g2), var(--g3), var(--g1))',
-                    animation: 'spin-slow 10s linear infinite',
-                  }}
-                />
-                <Avatar className="relative aspect-square w-full border-[5px] border-paper" />
-              </div>
+            {/* stable equilibrium (θ = 0, ω = 0): where every trajectory inside the curve ends */}
+            <div className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
+              <span className="relative grid size-4 place-items-center">
+                <span className="absolute size-16 rounded-full bg-g2/25 blur-xl" />
+                <span className="absolute size-full animate-ping rounded-full bg-accent/40" />
+                <span className="relative size-3 rounded-full bg-gradient ring-4 ring-paper" />
+              </span>
             </div>
           </div>
 
