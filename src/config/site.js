@@ -56,7 +56,7 @@ const site = {
   // ---- Files ----------------------------------------------------
   // Put your photo in  public/images/profile/  and write its file name here,
   // e.g. 'images/profile/sean.jpg'. Leave empty to show your initials instead.
-  photo: '',
+  photo: 'images/profile/sean.jpg',
 
   // Put your CV in  public/cv/  and write its file name here,
   // e.g. 'cv/Vengngy-SEAN-CV.pdf'. Leave empty to show "CV coming soon".

@@ -1,6 +1,7 @@
 import skills from '../data/skills'
+import { skillIcon } from './skillIcons'
 
-/** Two rows of skills scrolling in opposite directions. Pauses on hover. */
+/** Two rows of skills, each with its own icon, scrolling in opposite directions. Pauses on hover. */
 export default function TechMarquee() {
   const all = skills.flatMap((g) => g.items)
   const half = Math.ceil(all.length / 2)
@@ -21,16 +22,21 @@ export default function TechMarquee() {
               className="marquee-track flex shrink-0 gap-3 pr-3"
               style={{ '--marquee-duration': `${46 + r * 8}s`, animationDirection: r ? 'reverse' : 'normal' }}
             >
-              {[...row, ...row].map((s, i) => (
-                <li
-                  key={i}
-                  aria-hidden={i >= row.length}
-                  className="flex items-center gap-2 rounded-full border border-rule bg-paper px-4 py-1.5 text-[0.9rem] whitespace-nowrap text-ink-2"
-                >
-                  <span className="size-1.5 rounded-full bg-gradient" />
-                  {s}
-                </li>
-              ))}
+              {[...row, ...row].map((s, i) => {
+                const Icon = skillIcon(s)
+                return (
+                  <li
+                    key={i}
+                    aria-hidden={i >= row.length}
+                    className="flex items-center gap-2.5 rounded-full border border-rule bg-paper py-1.5 pr-4 pl-1.5 text-[0.9rem] whitespace-nowrap text-ink-2 transition-colors hover:border-accent/50 hover:text-ink"
+                  >
+                    <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent">
+                      <Icon className="size-[0.95rem]" aria-hidden="true" />
+                    </span>
+                    {s}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}

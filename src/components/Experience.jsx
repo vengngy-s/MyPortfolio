@@ -2,27 +2,23 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Briefcase, MapPin } from 'lucide-react'
 import experience from '../data/experience'
-import { education } from '../data/education'
 import { Reveal, Section, SpotlightCard, Tag } from './ui'
 
 /**
  * Timeline: the vertical line fills with the signature gradient as you scroll.
- * Work entries come from data/experience.js; degrees and exchanges from
- * data/education.js are shown as smaller milestones on the same line.
+ * Entries come from data/experience.js.
  */
 export default function Experience() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] })
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
 
-  const milestones = education.map((e) => ({ year: e.year, title: e.title, place: e.institutions[0], kind: e.kind }))
-
   return (
     <Section
       id="experience"
       index="02 — experience"
       title="Where I apply data science."
-      lede="My current role, alongside the study and research that shaped it."
+      lede="My current role and what it involves day to day."
     >
       <div ref={ref} className="relative pl-8 md:pl-12">
         <div className="absolute top-2 bottom-2 left-[7px] w-px bg-rule md:left-[11px]" aria-hidden="true" />
@@ -89,19 +85,6 @@ export default function Experience() {
             </li>
           ))}
 
-          {milestones.map((m, i) => (
-            <li key={m.title} className="relative">
-              <span
-                className="absolute top-2 -left-[29px] size-[9px] rounded-full border-2 border-accent bg-paper md:-left-[41px] md:size-[13px]"
-                aria-hidden="true"
-              />
-              <Reveal delay={0.04 * i} className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <span className="w-12 font-mono text-[0.85rem] text-accent">{m.year}</span>
-                <span className="font-medium">{m.title}</span>
-                <span className="text-[0.95rem] text-ink-2">{m.place}</span>
-              </Reveal>
-            </li>
-          ))}
         </ol>
       </div>
     </Section>
